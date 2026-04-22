@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ervin Baniqued — Student Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --surface: #edeae0;
+    --card: #ffffff;
+    --ink: #1a1814;
+    --ink2: #4a4540;
+    --muted: #8c8780;
+    --accent: #2d6a4f;
+    --accent2: #e07a3a;
+    --accent-light: #d8f0e4;
+    --border: rgba(26,24,20,0.1);
+    --shadow: 0 4px 30px rgba(26,24,20,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, background 0.2s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, opacity 0.2s;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(245,242,235,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.25s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1.5px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ---- HERO ---- */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background decorative circles */
+  #hero::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 80px solid rgba(45,106,79,0.06);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+
+  #hero::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 50px solid rgba(224,122,58,0.07);
+    bottom: 50px; left: -80px;
+    pointer-events: none;
+  }
+
+  .hero-text { animation: slideRight 0.8s ease both; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 1.8s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.2rem;
+    color: var(--ink);
+  }
+
+  h1 .highlight {
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+  }
+
+  h1 .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent2);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: underlineIn 0.6s 0.8s ease forwards;
+  }
+
+  @keyframes underlineIn {
+    to { transform: scaleX(1); }
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--ink2);
+    line-height: 1.75;
+    max-width: 430px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 1.8rem;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.28s;
+    cursor: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: 2px solid var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: #225c42;
+    border-color: #225c42;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(45,106,79,0.25);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 2px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  /* Hero card / ID card */
+  .hero-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow), 0 0 0 1px var(--border);
+    animation: slideLeft 0.8s 0.2s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .id-avatar {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--accent), #52b788);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 1.2rem;
+  }
+
+  .id-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .id-role {
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .id-divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 1.5rem;
+  }
+
+  .id-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .id-icon {
+    width: 32px; height: 32px;
+    background: var(--accent-light);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .id-info-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.15rem;
+  }
+
+  .id-info-val {
+    font-size: 0.88rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .id-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .id-tag {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--ink2);
+    font-weight: 500;
+  }
+
+  /* ---- SECTION BASE ---- */
+  .section-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.2rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  /* ---- EDUCATION ---- */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: rgba(45,106,79,0.25);
+  }
+
+  .edu-year {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-school {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .edu-desc {
+    font-size: 0.82rem;
+    color: var(--ink2);
+    line-height: 1.65;
+  }
+
+  .edu-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+  }
+
+  /* ---- SKILLS ---- */
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .skill-group:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+
+  .skill-group-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .skill-item {
+    margin-bottom: 1rem;
+  }
+
+  .skill-item:last-child { margin-bottom: 0; }
+
+  .skill-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+  }
+
+  .skill-name-t {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .skill-pct {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .skill-bar {
+    height: 5px;
+    background: var(--surface);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #52b788);
+    border-radius: 10px;
+    width: 0;
+    transition: width 1.2s ease;
+  }
+
+  .skill-fill.animate { width: var(--w); }
+
+  /* ---- SUBJECTS ---- */
+  .subjects-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .subject-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink2);
+    transition: all 0.25s;
+  }
+
+  .subject-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-light);
+    transform: translateY(-2px);
+  }
+
+  .subject-chip span { font-size: 1rem; }
+
+  /* ---- GOALS ---- */
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .goal-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .goal-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+    border-color: rgba(45,106,79,0.25);
+  }
+
+  .goal-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .goal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .goal-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ---- CONTACT ---- */
+  .contact-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .contact-tile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.3s;
+    display: block;
+  }
+
+  .contact-tile:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(45,106,79,0.12);
+  }
+
+  .contact-tile-icon {
+    width: 52px; height: 52px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin: 0 auto 1rem;
+  }
+
+  .contact-tile-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-tile-val {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+    word-break: break-all;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+  }
+
+  .footer-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: white;
+    font-size: 0.95rem;
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes slideRight {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes slideLeft {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .section-wrap { padding: 4rem 1.5rem; }
+    .skills-layout, .goals-grid, .contact-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ervin <span>B.</span></div>
+  <ul class="nav-links">
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#goals">Goals</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-badge">Student Portfolio</div>
+    <h1>Hi, I'm<br><span class="highlight">Ervin</span><br>Baniqued.</h1>
+    <p class="hero-sub">A driven and curious student passionate about learning, growing, and making a meaningful impact through knowledge and dedication.</p>
+    <div class="hero-btns">
+      <a href="#education" class="btn btn-primary">My Journey</a>
+      <a href="#contact" class="btn btn-outline">Connect with Me</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="id-avatar">EB</div>
+    <div class="id-name">Ervin Baniqued</div>
+    <div class="id-role">Student</div>
+    <div class="id-divider"></div>
+    <div class="id-row">
+      <div class="id-icon">✉️</div>
+      <div>
+        <div class="id-info-label">Email</div>
+        <div class="id-info-val">baniquedervin@gmail.com</div>
+      </div>
+    </div>
+    <div class="id-row">
+      <div class="id-icon">📱</div>
+      <div>
+        <div class="id-info-label">Mobile</div>
+        <div class="id-info-val">0910 249 3294</div>
+      </div>
+    </div>
+    <div class="id-row">
+      <div class="id-icon">📍</div>
+      <div>
+        <div class="id-info-label">Location</div>
+        <div class="id-info-val">Philippines</div>
+      </div>
+    </div>
+    <div class="id-tags">
+      <span class="id-tag">📚 Learner</span>
+      <span class="id-tag">💡 Curious</span>
+      <span class="id-tag">🎯 Goal-Oriented</span>
+      <span class="id-tag">🤝 Team Player</span>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<div class="section-wrap fade-up" id="education">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-year">Current</div>
+      <div class="edu-degree">Senior High School / College</div>
+      <div class="edu-school">School Name — Philippines</div>
+      <div class="edu-desc">Pursuing academic excellence with dedication to both theoretical knowledge and practical application in chosen field of study.</div>
+      <div class="edu-badge">🎓 Currently Enrolled</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Previous</div>
+      <div class="edu-degree">Junior High School</div>
+      <div class="edu-school">Previous School — Philippines</div>
+      <div class="edu-desc">Completed foundational studies with strong academic performance across core subjects including Science, Math, and English.</div>
+      <div class="edu-badge">✅ Completed</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Elementary</div>
+      <div class="edu-degree">Primary Education</div>
+      <div class="edu-school">Elementary School — Philippines</div>
+      <div class="edu-desc">Built a strong foundation in literacy, numeracy, and critical thinking from an early age.</div>
+      <div class="edu-badge">✅ Completed</div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section-wrap fade-up" id="skills">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Skills & Strengths</h2>
+  </div>
+  <div class="skills-layout">
+    <div class="skill-group">
+      <div class="skill-group-title">📖 Academic Skills</div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <span class="skill-name-t">Critical Thinking</span>
+          <span class="skill-pct">85%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <span class="skill-name-t">Research & Analysis</span>
+          <span class="skill-pct">80%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <span class="skill-name-t">Written Communication</span>
+          <span class="skill-pct">78%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:78%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <span class="skill-name-t">Problem Solving</span>
+          <span class="skill-pct">82%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:82%"></div></div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">💬 Personal Skills</div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <span class="skill-name-t">Teamwork & Collaboration</span>
+          <span class="skill-pct">90%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <span class="skill-name-t">Time Management</span>
+          <span class="skill-pct">75%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:75%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <span class="skill-name-t">Leadership</span>
+          <span class="skill-pct">72%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:72%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <span class="skill-name-t">Adaptability</span>
+          <span class="skill-pct">88%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUBJECTS -->
+<div class="section-wrap fade-up" id="subjects">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Favorite Subjects</h2>
+  </div>
+  <div class="subjects-list">
+    <div class="subject-chip"><span>🔢</span> Mathematics</div>
+    <div class="subject-chip"><span>🔬</span> Science</div>
+    <div class="subject-chip"><span>💻</span> Computer Science</div>
+    <div class="subject-chip"><span>📖</span> English</div>
+    <div class="subject-chip"><span>🇵🇭</span> Filipino</div>
+    <div class="subject-chip"><span>🌍</span> Social Studies</div>
+    <div class="subject-chip"><span>🎨</span> Arts & Design</div>
+    <div class="subject-chip"><span>🏃</span> Physical Education</div>
+    <div class="subject-chip"><span>📊</span> Statistics</div>
+    <div class="subject-chip"><span>⚗️</span> Chemistry</div>
+  </div>
+</div>
+
+<!-- GOALS -->
+<div class="section-wrap fade-up" id="goals">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">My Goals</h2>
+  </div>
+  <div class="goals-grid">
+    <div class="goal-card">
+      <span class="goal-icon">🎓</span>
+      <div class="goal-title">Graduate with Honors</div>
+      <div class="goal-desc">Work hard to maintain excellent grades and complete my studies with outstanding academic achievement.</div>
+    </div>
+    <div class="goal-card">
+      <span class="goal-icon">💼</span>
+      <div class="goal-title">Build a Career</div>
+      <div class="goal-desc">Develop the skills and knowledge needed to pursue a fulfilling and impactful professional career.</div>
+    </div>
+    <div class="goal-card">
+      <span class="goal-icon">🌱</span>
+      <div class="goal-title">Never Stop Learning</div>
+      <div class="goal-desc">Stay curious, keep growing, and continuously improve in every area of life — inside and outside the classroom.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section-wrap fade-up" id="contact" style="padding-bottom:7rem">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Get in Touch</h2>
+  </div>
+  <div class="contact-row">
+    <a href="mailto:baniquedervin@gmail.com" class="contact-tile">
+      <div class="contact-tile-icon">✉️</div>
+      <div class="contact-tile-label">Email Address</div>
+      <div class="contact-tile-val">baniquedervin@gmail.com</div>
+    </a>
+    <a href="tel:09102493294" class="contact-tile">
+      <div class="contact-tile-icon">📱</div>
+      <div class="contact-tile-label">Phone / Mobile</div>
+      <div class="contact-tile-val">0910 249 3294</div>
+    </a>
+    <div class="contact-tile">
+      <div class="contact-tile-icon">📍</div>
+      <div class="contact-tile-label">Location</div>
+      <div class="contact-tile-val">Philippines 🇵🇭</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Ervin Baniqued</span>
+  <span>Student Portfolio · © 2025</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Scroll fade-up
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Animate skill bars when visible
+        e.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.classList.add('animate');
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Stagger cards
+  document.querySelectorAll('.edu-card, .goal-card, .subject-chip, .contact-tile').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.05}s`;
+  });
+</script>
+</body>
+</html>
